@@ -47,12 +47,12 @@
             <div class="xp_section">
                 <div class="xp_section_title">Classifier endpoint</div>
                 <small>Any OpenAI-compatible /chat/completions endpoint. Runs separately from your main chat API, so it never interferes with generation.</small>
-                <input id="xp_api_url" type="text" class="text_pole m-t-1" placeholder="Full URL, e.g. https://api.z.ai/api/paas/v4/chat/completions" />
+                <input id="xp_api_url" type="text" class="text_pole m-t-1" placeholder="e.g. https://api.z.ai/api/paas/v4/chat/completions (or just the /v1 base)" title="Full /chat/completions URL. If you enter only a base like https://host/v1, '/chat/completions' is appended automatically." />
                 <input id="xp_api_key" type="password" class="text_pole m-t-1" placeholder="API key (Bearer)" autocomplete="off" />
                 <input id="xp_api_model" type="text" class="text_pole m-t-1" placeholder="Model name (e.g. glm-4.7)" />
-                <label class="checkbox_label m-t-1" for="xp_api_proxy" title="Route through SillyTavern's CORS proxy. Requires enableCorsProxy: true in config.yaml. Use this if the browser console shows CORS errors.">
+                <label class="checkbox_label m-t-1" for="xp_api_proxy" title="Always try SillyTavern's CORS proxy first. Not normally needed: cloud endpoints are called directly and fall back to the proxy automatically, local ones do the reverse. Either way the proxy requires enableCorsProxy: true in config.yaml plus a restart.">
                     <input id="xp_api_proxy" type="checkbox">
-                    <span>Use CORS proxy (fixes browser CORS errors)</span>
+                    <span>Always try CORS proxy first (auto-fallback otherwise)</span>
                 </label>
                 <div id="xp_api_test" class="menu_button m-t-1">
                     <i class="fa-solid fa-plug"></i>
